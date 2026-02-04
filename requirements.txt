@@ -1,0 +1,25 @@
+# Green Route AI - Dependencies
+# Flask Web Framework
+Flask==3.0.0
+flask-cors==4.0.0
+
+# HTTP Requests for API calls
+requests==2.31.0
+
+# Environment variables
+python-dotenv==1.0.0
+
+# Production WSGI Server
+gunicorn==21.2.0
+
+# Geolocation utilities
+geopy==2.4.1
+
+# Data handling
+numpy==1.26.2
+
+# For graph algorithms
+networkx==3.2.1
+
+# Development server
+gunicorn==21.2.0

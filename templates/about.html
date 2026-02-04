@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Green Route AI</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <span class="logo-text">Green Route AI</span>
+            </a>
+            <div class="nav-links">
+                <a href="/#features" class="nav-link">Features</a>
+                <a href="/#calculator" class="nav-link">Calculator</a>
+                <a href="/about" class="nav-link active">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Hero -->
+    <section class="about-hero">
+        <div class="container">
+            <h1 class="about-title">About <span class="gradient-text">Green Route AI</span></h1>
+            <p class="about-subtitle">
+                Smart Route & Fuel Optimization for Delivery Services
+            </p>
+        </div>
+    </section>
+
+    <!-- About Content -->
+    <section class="about-content">
+        <div class="container">
+            <!-- Project Overview -->
+            <div class="about-section">
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h2>What is Green Route AI?</h2>
+                    <p>
+                        Green Route AI is an intelligent route optimization system designed for delivery services. 
+                        It finds the best routes for delivery vehicles, reduces fuel consumption, saves time and cost, 
+                        and uses advanced AI algorithms to optimize routes while displaying them on interactive maps.
+                    </p>
+                    <p>
+                        This system is similar to what powers major delivery platforms like Swiggy, Zomato, Amazon, 
+                        and Flipkart for their delivery optimization needs.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Technology Stack -->
+            <div class="about-section">
+                <h2 class="section-title">Technology Stack</h2>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fab fa-html5"></i>
+                        </div>
+                        <h3>Frontend</h3>
+                        <ul>
+                            <li>HTML5 & CSS3</li>
+                            <li>JavaScript (ES6+)</li>
+                            <li>Leaflet.js for Maps</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fab fa-python"></i>
+                        </div>
+                        <h3>Backend</h3>
+                        <ul>
+                            <li>Python 3.10+</li>
+                            <li>Flask Framework</li>
+                            <li>RESTful APIs</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fas fa-map"></i>
+                        </div>
+                        <h3>Maps & Routing</h3>
+                        <ul>
+                            <li>OpenStreetMap</li>
+                            <li>OSRM (Routing)</li>
+                            <li>Nominatim (Geocoding)</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>Algorithms</h3>
+                        <ul>
+                            <li>Dijkstra's Algorithm</li>
+                            <li>A* Search Algorithm</li>
+                            <li>Custom Optimizer</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Algorithms Section -->
+            <div class="about-section">
+                <h2 class="section-title">Algorithms Used</h2>
+                
+                <div class="algorithm-card">
+                    <div class="algo-header">
+                        <div class="algo-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <h3>Dijkstra's Algorithm</h3>
+                    </div>
+                    <div class="algo-content">
+                        <p><strong>Purpose:</strong> Finds the shortest path between two locations</p>
+                        <h4>How it works:</h4>
+                        <ol>
+                            <li>Start from your pickup point</li>
+                            <li>Check all possible roads</li>
+                            <li>Calculate distance for each</li>
+                            <li>Select the smallest distance</li>
+                            <li>Continue until you reach destination</li>
+                        </ol>
+                        <p class="algo-note">✓ Guarantees the shortest possible path</p>
+                    </div>
+                </div>
+
+                <div class="algorithm-card">
+                    <div class="algo-header">
+                        <div class="algo-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>A* (A-Star) Algorithm</h3>
+                    </div>
+                    <div class="algo-content">
+                        <p><strong>Purpose:</strong> Advanced pathfinding with heuristics</p>
+                        <h4>Considers:</h4>
+                        <ul>
+                            <li>Distance to destination</li>
+                            <li>Traffic conditions</li>
+                            <li>Road types and conditions</li>
+                            <li>Estimated cost to reach goal</li>
+                        </ul>
+                        <p class="algo-note">✓ Better for real-time navigation apps</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Architecture -->
+            <div class="about-section">
+                <h2 class="section-title">System Architecture</h2>
+                <div class="architecture-diagram">
+                    <div class="arch-flow">
+                        <div class="arch-step">
+                            <div class="arch-icon"><i class="fas fa-user"></i></div>
+                            <p>User Input</p>
+                            <span>Pickup & Drop Location</span>
+                        </div>
+                        <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+                        <div class="arch-step">
+                            <div class="arch-icon"><i class="fas fa-server"></i></div>
+                            <p>System</p>
+                            <span>Calculates Routes</span>
+                        </div>
+                        <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+                        <div class="arch-step">
+                            <div class="arch-icon"><i class="fas fa-microchip"></i></div>
+                            <p>AI Module</p>
+                            <span>Optimizes Route</span>
+                        </div>
+                        <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+                        <div class="arch-step">
+                            <div class="arch-icon"><i class="fas fa-map-marked-alt"></i></div>
+                            <p>Result</p>
+                            <span>Best Route + Estimates</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modules -->
+            <div class="about-section">
+                <h2 class="section-title">System Modules</h2>
+                <div class="modules-grid">
+                    <div class="module-card">
+                        <h3><i class="fas fa-keyboard"></i> User Input Module</h3>
+                        <ul>
+                            <li>Pickup location</li>
+                            <li>Delivery location</li>
+                            <li>Vehicle mileage</li>
+                        </ul>
+                    </div>
+                    <div class="module-card">
+                        <h3><i class="fas fa-route"></i> Route Calculation</h3>
+                        <ul>
+                            <li>Dijkstra algorithm</li>
+                            <li>A* search algorithm</li>
+                            <li>OSRM API integration</li>
+                        </ul>
+                    </div>
+                    <div class="module-card">
+                        <h3><i class="fas fa-sliders-h"></i> Route Optimization</h3>
+                        <ul>
+                            <li>Distance optimization</li>
+                            <li>Traffic consideration</li>
+                            <li>Road conditions</li>
+                        </ul>
+                    </div>
+                    <div class="module-card">
+                        <h3><i class="fas fa-gas-pump"></i> Fuel Estimation</h3>
+                        <ul>
+                            <li>Formula: Distance / Mileage</li>
+                            <li>Multiple fuel types</li>
+                            <li>Cost calculation</li>
+                        </ul>
+                    </div>
+                    <div class="module-card">
+                        <h3><i class="fas fa-clock"></i> Time Calculation</h3>
+                        <ul>
+                            <li>Formula: Distance / Speed</li>
+                            <li>Traffic adjustments</li>
+                            <li>ETA estimation</li>
+                        </ul>
+                    </div>
+                    <div class="module-card">
+                        <h3><i class="fas fa-leaf"></i> Eco Module</h3>
+                        <ul>
+                            <li>CO₂ emissions</li>
+                            <li>Eco-friendly routes</li>
+                            <li>Green alternatives</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real World Applications -->
+            <div class="about-section">
+                <h2 class="section-title">Real-World Applications</h2>
+                <div class="applications-list">
+                    <div class="app-item">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Amazon & Flipkart Delivery</span>
+                    </div>
+                    <div class="app-item">
+                        <i class="fas fa-utensils"></i>
+                        <span>Food Delivery Apps</span>
+                    </div>
+                    <div class="app-item">
+                        <i class="fas fa-box"></i>
+                        <span>Courier & Logistics</span>
+                    </div>
+                    <div class="app-item">
+                        <i class="fas fa-store"></i>
+                        <span>E-commerce Delivery</span>
+                    </div>
+                    <div class="app-item">
+                        <i class="fas fa-bus"></i>
+                        <span>Transport Services</span>
+                    </div>
+                    <div class="app-item">
+                        <i class="fas fa-taxi"></i>
+                        <span>Taxi & Cab Services</span>
+                    </div>
+                </div>
+                <p class="benefits-note">
+                    <i class="fas fa-check-circle"></i>
+                    Helps save <strong>money</strong>, <strong>time</strong>, and <strong>fuel</strong>
+                </p>
+            </div>
+
+            <!-- Conclusion -->
+            <div class="about-section conclusion">
+                <div class="conclusion-card">
+                    <h2><i class="fas fa-trophy"></i> Conclusion</h2>
+                    <p>
+                        Green Route AI successfully provides optimized delivery routes by calculating the 
+                        shortest path, fuel usage, and travel time. The system helps delivery services 
+                        reduce operational costs and improve efficiency.
+                    </p>
+                    <p>
+                        The project can be expanded using real-time traffic data and machine learning 
+                        for even more accurate predictions and optimizations.
+                    </p>
+                    <div class="conclusion-summary">
+                        <div class="summary-item">
+                            <i class="fas fa-map-signs"></i>
+                            <span>Finds shortest & best routes</span>
+                        </div>
+                        <div class="summary-item">
+                            <i class="fas fa-brain"></i>
+                            <span>Uses smart algorithms</span>
+                        </div>
+                        <div class="summary-item">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Calculates time, fuel & cost</span>
+                        </div>
+                        <div class="summary-item">
+                            <i class="fas fa-leaf"></i>
+                            <span>Eco-friendly optimization</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Green Route AI. Built for a greener tomorrow. 🌱</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
