@@ -1,6 +1,22 @@
 """
 Green Route AI - Main Flask Application
+==========================================
 Smart Route & Fuel Optimization for Delivery Services in India
+
+This is the main backend application that handles:
+- Web page routing (index, about)
+- Location search and geocoding APIs
+- Route calculation with traffic awareness
+- Fuel consumption calculations
+- Multi-stop route optimization
+
+Technologies:
+- Flask: Web framework
+- CORS: Cross-origin resource sharing for API access
+- Free APIs: Nominatim, Photon, OSRM, OpenRouteService
+
+Author: codewithmishu
+License: MIT
 """
 from flask import Flask, render_template, request, jsonify
 from flask_cors import CORS
@@ -9,13 +25,22 @@ from services.fuel_calculator import FuelCalculator
 from config import Config
 import os
 
-# Initialize Flask app
+# ==================== APPLICATION INITIALIZATION ====================
+
+# Initialize Flask app with configuration
 app = Flask(__name__)
 app.config.from_object(Config)
+
+# Enable CORS to allow API access from different domains
+# Enable CORS to allow API access from different domains
 CORS(app)
 
-# Initialize services
+# ==================== SERVICE INITIALIZATION ====================
+
+# Initialize location service for geocoding and routing
 location_service = IndiaLocationService()
+
+# Initialize fuel calculator for consumption estimates
 fuel_calculator = FuelCalculator()
 
 

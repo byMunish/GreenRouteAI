@@ -1,9 +1,35 @@
 /**
  * Green Route AI - Map Handler
+ * =================================
  * Handles all map-related functionality using Leaflet.js
+ * 
+ * Features:
+ * - Interactive map rendering with OpenStreetMap tiles
+ * - Custom marker creation (pickup, dropoff, waypoints)
+ * - Route drawing with traffic-aware color coding
+ * - Auto-zoom to fit all markers
+ * - Popup information windows
+ * 
+ * Usage:
+ *   const map = new MapHandler('mapContainer', { center: [28.6139, 77.2090], zoom: 12 });
+ *   map.addMarker(28.6139, 77.2090, { type: 'pickup', popup: { title: 'Start' } });
+ *   map.drawRoute(coordinates);
+ * 
+ * @class MapHandler
+ * @author codewithmishu
  */
 
 class MapHandler {
+    /**
+     * Initialize the map handler.
+     * 
+     * @param {string} containerId - ID of the HTML element to render map in
+     * @param {Object} options - Configuration options
+     * @param {Array} options.center - Initial center coordinates [lat, lon]
+     * @param {number} options.zoom - Initial zoom level (4-18)
+     * @param {number} options.minZoom - Minimum zoom level
+     * @param {number} options.maxZoom - Maximum zoom level
+     */
     constructor(containerId, options = {}) {
         this.containerId = containerId;
         this.map = null;

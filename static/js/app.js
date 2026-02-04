@@ -109,7 +109,15 @@ function addSampleRoute() {
 }
 
 // ==================== AUTOCOMPLETE ====================
+// Location search with debouncing and multi-provider fallback
 
+/**
+ * Initialize autocomplete for all location input fields.
+ * Sets up event listeners and dropdown handlers for:
+ * - Pickup location field
+ * - Drop-off location field
+ * - Origin field (multi-stop routes)
+ */
 function initAutocomplete() {
     console.log('📍 Setting up autocomplete...');
     
@@ -132,6 +140,18 @@ function initAutocomplete() {
     });
 }
 
+/**
+ * Set up autocomplete functionality for a specific input field.
+ * 
+ * Features:
+ * - Debounced search (300ms delay to reduce API calls)
+ * - Minimum 2 characters before search
+ * - Keyboard navigation (arrow keys, enter)
+ * - Click-to-select from dropdown
+ * 
+ * @param {string} inputId - ID of the input element
+ * @param {string} dropdownId - ID of the dropdown container
+ */
 function setupAutocompleteForInput(inputId, dropdownId) {
     const input = document.getElementById(inputId);
     const dropdown = document.getElementById(dropdownId);

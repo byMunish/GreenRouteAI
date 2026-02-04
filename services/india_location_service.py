@@ -81,6 +81,34 @@ class IndiaLocationService:
     
     def search_places(self, query: str, limit: int = 5) -> List[Dict]:
         """
+        Search for places in India using multiple free geocoding services.
+        
+        This method implements a multi-provider search strategy:
+        1. First tries Photon API (fast, no rate limit, OSM data)
+        2. Falls back to Nominatim if needed (more accurate, rate limited)
+        3. Implements fallback search using last word if no results
+        
+        Args:
+            query (str): Search query (e.g., "Connaught Place Delhi")
+            limit (int): Maximum number of results to return (default: 5)
+            
+        Returns:
+            List[Dict]: List of location results with structure:
+                {
+                    'name': 'Full display name',
+                    'lat': 28.6139,
+                    'lon': 77.2090,
+                    'type': 'neighbourhood/city/state',
+                    'importance': 0.8
+                }
+        
+        Example:
+            >>> service = IndiaLocationService()
+            >>> results = service.search_places("Delhi", limit=5)
+            >>> print(results[0]['name'])
+            'New Delhi, Delhi, India'
+        """
+        """
         Search for places in India with multiple fallback strategies
         Returns list of matching places with name, lat, lon, type
         """
