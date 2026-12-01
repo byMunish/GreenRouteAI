@@ -3,594 +3,349 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Green Route AI - Smart Route & Fuel Optimization</title>
-    
-    <!-- Favicon -->
+    <title>Green Route AI — Route & Fuel Dispatch</title>
     <link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg">
-    
-    <!-- Google Fonts -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Enhanced Leaflet CSS with better providers -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/style.css?v=2">
 </head>
 <body>
-    <!-- Animated Background -->
-    <div class="animated-bg">
-        <div class="gradient-orb orb-1"></div>
-        <div class="gradient-orb orb-2"></div>
-        <div class="gradient-orb orb-3"></div>
-    </div>
-
-    <!-- Navigation -->
+    <!-- Top Bar -->
     <nav class="navbar">
         <div class="nav-container">
             <a href="/" class="nav-logo">
-                <div class="logo-icon">
-                    <i class="fas fa-leaf"></i>
-                </div>
-                <span class="logo-text">Green Route AI</span>
+                <span class="nav-logo-mark"><i data-lucide="route"></i></span>
+                <span>Green Route AI</span>
             </a>
+
             <div class="nav-links">
-                <a href="#features" class="nav-link">Features</a>
-                <a href="#how-it-works" class="nav-link">How it Works</a>
-                <a href="#calculator" class="nav-link">Calculator</a>
+                <a href="#calculator" class="nav-link active">Route Planner</a>
+                <a href="#multi-stop" class="nav-link">Multi-Stop</a>
                 <a href="/about" class="nav-link">About</a>
             </div>
-            <button class="nav-toggle" id="navToggle">
-                <i class="fas fa-bars"></i>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <i data-lucide="menu"></i>
             </button>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero" id="hero">
-        <div class="hero-content">
-            <div class="hero-badge">
-                <i class="fas fa-bolt"></i>
-                <span>AI-Powered Route Optimization</span>
+    <!-- Compact Workspace Header -->
+    <header class="workspace-intro">
+        <div class="container workspace-intro-inner">
+            <div>
+                <h1>India Delivery Route &amp; Fuel Planner</h1>
+                <p>Calculate shortest or traffic-aware routes, fuel cost in INR, and CO₂ impact across Indian roads.</p>
             </div>
-            <h1 class="hero-title">
-                <span class="gradient-text">Smart Routes</span> for<br>
-                Sustainable Deliveries
-            </h1>
-            <p class="hero-subtitle">
-                Optimize your delivery routes, reduce fuel consumption, and save costs 
-                with our intelligent routing algorithms. Used by leading delivery platforms.
-            </p>
-            <div class="hero-cta">
-                <a href="#calculator" class="btn btn-primary btn-lg">
-                    <i class="fas fa-route"></i>
-                    Calculate Route
-                </a>
-                <a href="#features" class="btn btn-outline btn-lg">
-                    <i class="fas fa-play-circle"></i>
-                    Learn More
-                </a>
-            </div>
-            <div class="hero-stats">
-                <div class="stat-item">
-                    <span class="stat-value">30%</span>
-                    <span class="stat-label">Fuel Savings</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-value">25%</span>
-                    <span class="stat-label">Time Reduction</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-value">40%</span>
-                    <span class="stat-label">CO₂ Reduction</span>
-                </div>
+            <div class="workspace-meta">
+                <span><i data-lucide="map-pin"></i> OpenStreetMap &amp; OSRM</span>
+                <span><i data-lucide="fuel"></i> Petrol · Diesel · CNG · EV</span>
             </div>
         </div>
-        <div class="hero-visual">
-            <div class="map-preview" id="heroMap"></div>
-        </div>
-    </section>
+    </header>
 
-    <!-- Features Section -->
-    <section class="features" id="features">
+    <!-- Primary Single-Route Workspace -->
+    <main class="planner-section" id="calculator">
         <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Features</span>
-                <h2 class="section-title">Why Choose Green Route AI?</h2>
-                <p class="section-subtitle">
-                    Powerful features designed for modern delivery services
-                </p>
-            </div>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-route"></i>
-                    </div>
-                    <h3>Shortest Path Algorithm</h3>
-                    <p>Dijkstra's algorithm ensures you always get the mathematically shortest route between points.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-brain"></i>
-                    </div>
-                    <h3>A* Smart Search</h3>
-                    <p>Advanced heuristic-based pathfinding that considers traffic, road conditions, and real-time data.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-gas-pump"></i>
-                    </div>
-                    <h3>Fuel Estimation</h3>
-                    <p>Accurate fuel consumption calculations based on vehicle type, mileage, and route conditions.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-clock"></i>
-                    </div>
-                    <h3>Time Optimization</h3>
-                    <p>Get accurate ETAs with traffic-aware calculations and multiple route options.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-leaf"></i>
-                    </div>
-                    <h3>Eco-Friendly Routes</h3>
-                    <p>Carbon footprint calculation and eco-mode routing to minimize environmental impact.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-boxes-stacked"></i>
-                    </div>
-                    <h3>Multi-Stop Delivery</h3>
-                    <p>Optimize routes for multiple deliveries with intelligent stop sequencing.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- How It Works Section -->
-    <section class="how-it-works" id="how-it-works">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Process</span>
-                <h2 class="section-title">How It Works</h2>
-                <p class="section-subtitle">
-                    Simple steps to optimize your delivery routes
-                </p>
-            </div>
-            <div class="steps-container">
-                <div class="step">
-                    <div class="step-number">1</div>
-                    <div class="step-content">
-                        <h3>Enter Locations</h3>
-                        <p>Input your pickup and delivery locations along with vehicle details.</p>
-                    </div>
-                    <div class="step-icon">
-                        <i class="fas fa-map-marker-alt"></i>
-                    </div>
-                </div>
-                <div class="step-connector"></div>
-                <div class="step">
-                    <div class="step-number">2</div>
-                    <div class="step-content">
-                        <h3>AI Analysis</h3>
-                        <p>Our algorithms analyze all possible routes considering distance, traffic, and conditions.</p>
-                    </div>
-                    <div class="step-icon">
-                        <i class="fas fa-microchip"></i>
-                    </div>
-                </div>
-                <div class="step-connector"></div>
-                <div class="step">
-                    <div class="step-number">3</div>
-                    <div class="step-content">
-                        <h3>Get Optimized Route</h3>
-                        <p>Receive the best route with fuel estimates, time, and cost calculations.</p>
-                    </div>
-                    <div class="step-icon">
-                        <i class="fas fa-check-circle"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Route Calculator Section -->
-    <section class="calculator-section" id="calculator">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Calculator</span>
-                <h2 class="section-title">Calculate Your Route</h2>
-                <p class="section-subtitle">
-                    Enter your details below to get optimized route information
-                </p>
-            </div>
-            
-            <div class="calculator-wrapper">
-                <!-- Input Form -->
-                <div class="calculator-form">
-                    <div class="form-card">
-                        <div class="form-header">
-                            <i class="fas fa-location-dot"></i>
-                            <h3>Route Details</h3>
-                        </div>
-                        
+            <div class="planner-grid">
+                <!-- Left Control Rail -->
+                <div class="panel">
+                    <div class="panel-body">
                         <form id="routeForm">
-                            <!-- Pickup Location -->
                             <div class="form-group">
                                 <label for="pickup">
-                                    <i class="fas fa-circle-dot text-green"></i>
+                                    <i data-lucide="circle-dot"></i>
                                     Pickup Location
                                 </label>
                                 <div class="input-wrapper">
-                                    <input type="text" id="pickup" name="pickup" 
-                                           placeholder="Enter pickup address or place name"
-                                           autocomplete="off" required>
-                                    <button type="button" class="input-btn" id="pickupLocation" title="Use current location">
-                                        <i class="fas fa-crosshairs"></i>
+                                    <input
+                                        type="text"
+                                        id="pickup"
+                                        name="pickup"
+                                        placeholder="e.g., Connaught Place, Delhi"
+                                        autocomplete="off"
+                                        required
+                                    >
+                                    <button type="button" class="input-action" id="pickupLocation" title="Use current GPS location">
+                                        <i data-lucide="crosshair"></i>
                                     </button>
                                 </div>
                                 <div class="autocomplete-dropdown" id="pickupDropdown"></div>
                             </div>
-                            
-                            <!-- Drop-off Location -->
+
                             <div class="form-group">
                                 <label for="dropoff">
-                                    <i class="fas fa-location-dot text-red"></i>
+                                    <i data-lucide="map-pin"></i>
                                     Drop-off Location
                                 </label>
                                 <div class="input-wrapper">
-                                    <input type="text" id="dropoff" name="dropoff" 
-                                           placeholder="Enter delivery address or place name"
-                                           autocomplete="off" required>
-                                    <button type="button" class="input-btn" id="dropoffLocation" title="Use current location">
-                                        <i class="fas fa-crosshairs"></i>
+                                    <input
+                                        type="text"
+                                        id="dropoff"
+                                        name="dropoff"
+                                        placeholder="e.g., Cyber Hub, Gurgaon"
+                                        autocomplete="off"
+                                        required
+                                    >
+                                    <button type="button" class="input-action" id="dropoffLocation" title="Use current GPS location">
+                                        <i data-lucide="crosshair"></i>
                                     </button>
                                 </div>
                                 <div class="autocomplete-dropdown" id="dropoffDropdown"></div>
                             </div>
-                            
-                            <!-- Vehicle Type -->
-                            <div class="form-group">
-                                <label for="vehicleType">
-                                    <i class="fas fa-motorcycle"></i>
-                                    Vehicle Type
-                                </label>
-                                <select id="vehicleType" name="vehicleType">
-                                    <option value="bike">🏍️ Bike (45 km/l)</option>
-                                    <option value="scooter">🛵 Scooter (50 km/l)</option>
-                                    <option value="auto">🛺 Auto Rickshaw (25 km/l)</option>
-                                    <option value="car">🚗 Car (15 km/l)</option>
-                                    <option value="van">🚐 Van (10 km/l)</option>
-                                    <option value="truck">🚛 Truck (6 km/l)</option>
-                                </select>
-                            </div>
-                            
-                            <!-- Fuel Type -->
-                            <div class="form-group">
-                                <label for="fuelType">
-                                    <i class="fas fa-gas-pump"></i>
-                                    Fuel Type
-                                </label>
-                                <select id="fuelType" name="fuelType">
-                                    <option value="petrol">⛽ Petrol (₹104.21/L)</option>
-                                    <option value="diesel">🛢️ Diesel (₹90.76/L)</option>
-                                    <option value="cng">💨 CNG (₹76.59/kg)</option>
-                                    <option value="electric">⚡ Electric (₹8/kWh)</option>
-                                </select>
-                            </div>
-                            
-                            <!-- Custom Mileage -->
-                            <div class="form-group">
-                                <label for="mileage">
-                                    <i class="fas fa-tachometer-alt"></i>
-                                    Vehicle Mileage (km/l)
-                                </label>
-                                <input type="number" id="mileage" name="mileage" 
-                                       placeholder="Leave empty for default" min="1" max="100" step="0.1">
-                            </div>
-                            
-                            <!-- Optimization Mode -->
-                            <div class="form-group">
-                                <label>
-                                    <i class="fas fa-sliders"></i>
-                                    Optimization Mode
-                                </label>
-                                <div class="radio-group">
-                                    <label class="radio-option">
-                                        <input type="radio" name="optimizationMode" value="balanced" checked>
-                                        <span class="radio-label">
-                                            <i class="fas fa-balance-scale"></i>
-                                            Balanced
-                                        </span>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="vehicleType">
+                                        <i data-lucide="truck"></i>
+                                        Vehicle
                                     </label>
-                                    <label class="radio-option">
-                                        <input type="radio" name="optimizationMode" value="shortest">
-                                        <span class="radio-label">
-                                            <i class="fas fa-ruler"></i>
-                                            Shortest
-                                        </span>
+                                    <select id="vehicleType" name="vehicleType">
+                                        <option value="bike">Bike (45 km/l)</option>
+                                        <option value="scooter">Scooter (50 km/l)</option>
+                                        <option value="auto">Auto Rickshaw (25 km/l)</option>
+                                        <option value="car">Car (15 km/l)</option>
+                                        <option value="van">Van (10 km/l)</option>
+                                        <option value="truck">Truck (6 km/l)</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="fuelType">
+                                        <i data-lucide="fuel"></i>
+                                        Fuel
                                     </label>
-                                    <label class="radio-option">
-                                        <input type="radio" name="optimizationMode" value="fastest">
-                                        <span class="radio-label">
-                                            <i class="fas fa-bolt"></i>
-                                            Fastest
-                                        </span>
-                                    </label>
-                                    <label class="radio-option">
-                                        <input type="radio" name="optimizationMode" value="eco">
-                                        <span class="radio-label">
-                                            <i class="fas fa-leaf"></i>
-                                            Eco
-                                        </span>
-                                    </label>
+                                    <select id="fuelType" name="fuelType">
+                                        <option value="petrol">Petrol (₹104.21/L)</option>
+                                        <option value="diesel">Diesel (₹90.76/L)</option>
+                                        <option value="cng">CNG (₹76.59/kg)</option>
+                                        <option value="electric">Electric (₹8/kWh)</option>
+                                    </select>
                                 </div>
                             </div>
-                            
-                            <!-- Submit Button -->
-                            <button type="submit" class="btn btn-primary btn-block" id="calculateBtn">
-                                <i class="fas fa-route"></i>
-                                Calculate Optimal Route
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="mileage">
+                                        <i data-lucide="gauge"></i>
+                                        Mileage (km/l)
+                                    </label>
+                                    <input
+                                        type="number"
+                                        id="mileage"
+                                        name="mileage"
+                                        placeholder="Auto default"
+                                        min="1"
+                                        max="200"
+                                    >
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="optimizationMode">
+                                        <i data-lucide="sliders-horizontal"></i>
+                                        Priority
+                                    </label>
+                                    <select id="optimizationMode" name="optimizationMode">
+                                        <option value="balanced">Balanced</option>
+                                        <option value="shortest">Shortest Distance</option>
+                                        <option value="fastest">Fastest Time</option>
+                                        <option value="eco">Eco-Friendly</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <i data-lucide="navigation"></i>
+                                Calculate Route
                             </button>
                         </form>
+
+                        <!-- Route Summary & Fuel Output -->
+                        <div class="results-panel" id="resultsPanel">
+                            <div class="results-empty">
+                                Enter pickup and drop-off locations to calculate distance, ETA, and fuel cost.
+                            </div>
+                        </div>
                     </div>
                 </div>
-                
-                <!-- Map and Results -->
-                <div class="calculator-results">
-                    <!-- Map Container -->
-                    <div class="map-container">
-                        <div id="mainMap" class="main-map"></div>
-                        <div class="map-controls">
-                            <button class="map-control-btn" id="zoomIn" title="Zoom In">
-                                <i class="fas fa-plus"></i>
-                            </button>
-                            <button class="map-control-btn" id="zoomOut" title="Zoom Out">
-                                <i class="fas fa-minus"></i>
-                            </button>
-                            <button class="map-control-btn" id="fitBounds" title="Fit Route">
-                                <i class="fas fa-expand"></i>
-                            </button>
-                        </div>
+
+                <!-- Right Map Pane -->
+                <div class="map-panel">
+                    <div id="mainMap" class="map-container"></div>
+                    <div class="map-controls">
+                        <button type="button" class="map-control-btn" id="zoomIn" title="Zoom in">
+                            <i data-lucide="plus"></i>
+                        </button>
+                        <button type="button" class="map-control-btn" id="zoomOut" title="Zoom out">
+                            <i data-lucide="minus"></i>
+                        </button>
+                        <button type="button" class="map-control-btn" id="fitBounds" title="Fit route to screen">
+                            <i data-lucide="maximize-2"></i>
+                        </button>
                     </div>
-                    
-                    <!-- Results Panel -->
-                    <div class="results-panel" id="resultsPanel">
-                        <div class="results-placeholder">
-                            <div class="placeholder-icon">
-                                <i class="fas fa-map-marked-alt"></i>
-                            </div>
-                            <h3>Enter Route Details</h3>
-                            <p>Fill in the form and click "Calculate" to see the optimized route and estimates.</p>
-                        </div>
+                    <div class="map-legend">
+                        <span class="legend-item"><span class="dot dot-clear"></span> Clear</span>
+                        <span class="legend-item"><span class="dot dot-moderate"></span> Moderate</span>
+                        <span class="legend-item"><span class="dot dot-heavy"></span> Heavy</span>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+    </main>
 
-    <!-- Multi-Stop Section -->
-    <section class="multi-stop-section" id="multi-stop">
+    <!-- Multi-Stop Delivery Section -->
+    <section class="planner-section" id="multi-stop">
         <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Advanced</span>
-                <h2 class="section-title">Multi-Stop Delivery</h2>
-                <p class="section-subtitle">
-                    Optimize routes for multiple delivery locations
-                </p>
+            <div class="section-heading-row">
+                <h2>Multi-Stop Delivery Planner</h2>
+                <p>Chain multiple drop-offs from a single warehouse or origin.</p>
             </div>
-            
-            <div class="multi-stop-wrapper">
-                <div class="multi-stop-form">
-                    <div class="form-card">
-                        <div class="form-header">
-                            <i class="fas fa-route"></i>
-                            <h3>Multi-Stop Route</h3>
-                        </div>
-                        
+
+            <div class="planner-grid">
+                <div class="panel">
+                    <div class="panel-body">
                         <form id="multiStopForm">
-                            <!-- Origin -->
                             <div class="form-group">
                                 <label for="origin">
-                                    <i class="fas fa-warehouse text-blue"></i>
-                                    Starting Point (Warehouse/Hub)
+                                    <i data-lucide="warehouse"></i>
+                                    Starting Warehouse / Origin
                                 </label>
                                 <div class="input-wrapper">
-                                    <input type="text" id="origin" name="origin" 
-                                           placeholder="Enter starting location" autocomplete="off" required>
-                                    <button type="button" class="input-btn" id="originLocation" title="Use current location">
-                                        <i class="fas fa-crosshairs"></i>
+                                    <input
+                                        type="text"
+                                        id="origin"
+                                        name="origin"
+                                        placeholder="Enter warehouse or starting point"
+                                        autocomplete="off"
+                                        required
+                                    >
+                                    <button type="button" class="input-action" id="originLocation" title="Use current GPS location">
+                                        <i data-lucide="crosshair"></i>
                                     </button>
                                 </div>
                                 <div class="autocomplete-dropdown" id="originDropdown"></div>
                             </div>
-                            
-                            <!-- Stops -->
+
                             <div class="form-group">
-                                <label>
-                                    <i class="fas fa-map-pin text-orange"></i>
-                                    Delivery Stops
-                                </label>
+                                <div class="stops-header">
+                                    <label>Delivery Stops</label>
+                                    <button type="button" class="btn btn-secondary" id="addStopBtn">
+                                        <i data-lucide="plus"></i>
+                                        Add Stop
+                                    </button>
+                                </div>
                                 <div id="stopsContainer">
                                     <div class="stop-input">
                                         <span class="stop-number">1</span>
-                                        <input type="text" name="stop" placeholder="Enter delivery location" required>
-                                        <button type="button" class="remove-stop-btn" disabled>
-                                            <i class="fas fa-times"></i>
+                                        <input type="text" name="stop" placeholder="Enter delivery location 1" required>
+                                        <button type="button" class="remove-stop-btn" title="Remove stop">
+                                            <i data-lucide="x"></i>
+                                        </button>
+                                    </div>
+                                    <div class="stop-input">
+                                        <span class="stop-number">2</span>
+                                        <input type="text" name="stop" placeholder="Enter delivery location 2" required>
+                                        <button type="button" class="remove-stop-btn" title="Remove stop">
+                                            <i data-lucide="x"></i>
                                         </button>
                                     </div>
                                 </div>
-                                <button type="button" class="btn btn-outline btn-sm" id="addStopBtn">
-                                    <i class="fas fa-plus"></i> Add Another Stop
-                                </button>
                             </div>
-                            
-                            <!-- Return to Origin -->
-                            <div class="form-group">
-                                <label class="checkbox-label">
-                                    <input type="checkbox" id="returnToOrigin" name="returnToOrigin">
-                                    <span class="checkbox-custom"></span>
-                                    Return to starting point after deliveries
-                                </label>
-                            </div>
-                            
-                            <!-- Vehicle Settings -->
+
                             <div class="form-row">
                                 <div class="form-group">
                                     <label for="multiVehicleType">Vehicle</label>
-                                    <select id="multiVehicleType" name="vehicleType">
+                                    <select id="multiVehicleType" name="multiVehicleType">
                                         <option value="bike">Bike</option>
                                         <option value="scooter">Scooter</option>
-                                        <option value="van" selected>Van</option>
+                                        <option value="auto">Auto</option>
+                                        <option value="van" selected>Delivery Van</option>
                                         <option value="truck">Truck</option>
                                     </select>
                                 </div>
                                 <div class="form-group">
                                     <label for="multiFuelType">Fuel</label>
-                                    <select id="multiFuelType" name="fuelType">
+                                    <select id="multiFuelType" name="multiFuelType">
                                         <option value="petrol">Petrol</option>
                                         <option value="diesel" selected>Diesel</option>
                                         <option value="cng">CNG</option>
+                                        <option value="electric">Electric</option>
                                     </select>
                                 </div>
                             </div>
-                            
-                            <button type="submit" class="btn btn-primary btn-block" id="multiCalculateBtn">
-                                <i class="fas fa-route"></i>
-                                Optimize Delivery Route
+
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="returnToOrigin" name="returnToOrigin" checked>
+                                <span>Return to starting warehouse</span>
+                            </label>
+
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <i data-lucide="route"></i>
+                                Optimize Multi-Stop Route
                             </button>
                         </form>
-                    </div>
-                </div>
-                
-                <div class="multi-stop-results">
-                    <div class="map-container">
-                        <div id="multiStopMap" class="main-map"></div>
-                    </div>
-                    <div class="results-panel" id="multiStopResults">
-                        <div class="results-placeholder">
-                            <div class="placeholder-icon">
-                                <i class="fas fa-boxes-stacked"></i>
+
+                        <div class="results-panel" id="multiStopResults">
+                            <div class="results-empty">
+                                Add your warehouse and delivery stops to generate a multi-stop route.
                             </div>
-                            <h3>Multi-Stop Optimizer</h3>
-                            <p>Add your warehouse and delivery stops to get an optimized route.</p>
                         </div>
                     </div>
+                </div>
+
+                <div class="map-panel">
+                    <div id="multiStopMap" class="map-container map-container-sm"></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Use Cases Section -->
-    <section class="use-cases" id="use-cases">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Applications</span>
-                <h2 class="section-title">Who Uses Green Route AI?</h2>
-                <p class="section-subtitle">
-                    Powering deliveries across various industries
-                </p>
+    <!-- Compact Spec Strip -->
+    <section class="specs-strip">
+        <div class="container specs-grid">
+            <div class="spec-item">
+                <h3><i data-lucide="search"></i> India Geocoding</h3>
+                <p>Photon and Nominatim search scoped to Indian states, pin codes, and landmarks.</p>
             </div>
-            <div class="use-cases-grid">
-                <div class="use-case-card">
-                    <div class="use-case-icon">🍕</div>
-                    <h3>Food Delivery</h3>
-                    <p>Swiggy, Zomato-style quick delivery optimization</p>
-                </div>
-                <div class="use-case-card">
-                    <div class="use-case-icon">📦</div>
-                    <h3>E-Commerce</h3>
-                    <p>Amazon, Flipkart logistics optimization</p>
-                </div>
-                <div class="use-case-card">
-                    <div class="use-case-icon">📬</div>
-                    <h3>Courier Services</h3>
-                    <p>Express delivery and parcel services</p>
-                </div>
-                <div class="use-case-card">
-                    <div class="use-case-icon">🚕</div>
-                    <h3>Taxi & Cabs</h3>
-                    <p>Ride-hailing route optimization</p>
-                </div>
-                <div class="use-case-card">
-                    <div class="use-case-icon">🏥</div>
-                    <h3>Healthcare</h3>
-                    <p>Medical supply and ambulance routing</p>
-                </div>
-                <div class="use-case-card">
-                    <div class="use-case-icon">🏪</div>
-                    <h3>Retail</h3>
-                    <p>Store-to-door delivery services</p>
-                </div>
+            <div class="spec-item">
+                <h3><i data-lucide="activity"></i> Traffic &amp; Alternatives</h3>
+                <p>Uses OpenRouteService when configured, with automatic OSRM routing fallback.</p>
+            </div>
+            <div class="spec-item">
+                <h3><i data-lucide="leaf"></i> Fuel &amp; CO₂ Breakdown</h3>
+                <p>Compares petrol, diesel, CNG, and EV operating costs in INR for Indian fleets.</p>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <div class="footer-logo">
-                        <i class="fas fa-leaf"></i>
-                        <span>Green Route AI</span>
-                    </div>
-                    <p>Smart Route & Fuel Optimization for Delivery Services</p>
-                    <div class="footer-social">
-                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
-                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
-                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
-                    </div>
-                </div>
-                <div class="footer-links">
-                    <div class="footer-column">
-                        <h4>Product</h4>
-                        <a href="#features">Features</a>
-                        <a href="#calculator">Calculator</a>
-                        <a href="#multi-stop">Multi-Stop</a>
-                    </div>
-                    <div class="footer-column">
-                        <h4>Resources</h4>
-                        <a href="#how-it-works">How it Works</a>
-                        <a href="#">API Documentation</a>
-                        <a href="#">Support</a>
-                    </div>
-                    <div class="footer-column">
-                        <h4>Technology</h4>
-                        <a href="#">Dijkstra Algorithm</a>
-                        <a href="#">A* Search</a>
-                        <a href="#">OpenStreetMap</a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Green Route AI. Built for a greener tomorrow. 🌱</p>
+        <div class="container footer-row">
+            <span>&copy; 2026 Green Route AI <i data-lucide="sprout" class="inline-icon"></i></span>
+            <div class="footer-links-inline">
+                <a href="#calculator">Route Planner</a>
+                <a href="#multi-stop">Multi-Stop</a>
+                <a href="/about">About</a>
             </div>
         </div>
     </footer>
 
     <!-- Loading Overlay -->
-    <div class="loading-overlay" id="loadingOverlay">
-        <div class="loading-spinner">
-            <div class="spinner-ring"></div>
-            <div class="spinner-ring"></div>
-            <div class="spinner-ring"></div>
-            <p>Calculating optimal route...</p>
-        </div>
-    </div>
+    <div class="loading-overlay" id="loadingOverlay"></div>
 
     <!-- Toast Container -->
     <div class="toast-container" id="toastContainer"></div>
 
     <!-- Scripts -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>if (window.lucide) lucide.createIcons();</script>
     <script src="/static/js/map.js?v=9"></script>
-    <script src="/static/js/app.js?v=9"></script>
+    <script src="/static/js/app.js?v=10"></script>
 </body>
 </html>

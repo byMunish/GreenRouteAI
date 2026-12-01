@@ -306,13 +306,13 @@ function getCurrentLocation(inputId) {
     const button = document.getElementById(inputId + 'Location');
     
     if (!navigator.geolocation) {
-        showToast('❌ Geolocation not supported by your browser', 'error');
+        showToast('Geolocation not supported by your browser', 'error');
         return;
     }
     
     // Check if HTTPS or localhost (required for accurate geolocation)
     if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
-        showToast('⚠️ For accurate location, use HTTPS or localhost', 'warning');
+        showToast('For accurate location, use HTTPS or localhost', 'warning');
     }
     
     // Show loading state
@@ -323,7 +323,7 @@ function getCurrentLocation(inputId) {
         button.disabled = true;
     }
     
-    showToast('📍 Getting your GPS location... Please allow location permission and wait', 'info');
+    showToast('Getting your GPS location... Please allow location permission and wait', 'info');
     
     navigator.geolocation.getCurrentPosition(
         // Success callback
@@ -344,16 +344,16 @@ function getCurrentLocation(inputId) {
             
             if (!inIndia) {
                 console.warn('⚠️ Location outside India:', lat, lng);
-                showToast('⚠️ Location detected outside India. GPS may be inaccurate. Coordinates: ' + lat.toFixed(4) + ', ' + lng.toFixed(4), 'warning');
+                showToast('Location detected outside India. GPS may be inaccurate. Coordinates: ' + lat.toFixed(4) + ', ' + lng.toFixed(4), 'warning');
             }
             
             // Show accuracy feedback with actual coordinates
             if (accuracy <= 100) {
-                showToast('✅ GPS lock successful! Accuracy: ' + Math.round(accuracy) + 'm | Coords: ' + lat.toFixed(4) + ', ' + lng.toFixed(4), 'success');
+                showToast('GPS lock successful! Accuracy: ' + Math.round(accuracy) + 'm | Coords: ' + lat.toFixed(4) + ', ' + lng.toFixed(4), 'success');
             } else if (accuracy <= 1000) {
-                showToast('⚠️ Moderate GPS accuracy: ' + Math.round(accuracy) + 'm. Move to open area. Coords: ' + lat.toFixed(4) + ', ' + lng.toFixed(4), 'warning');
+                showToast('Moderate GPS accuracy: ' + Math.round(accuracy) + 'm. Move to open area. Coords: ' + lat.toFixed(4) + ', ' + lng.toFixed(4), 'warning');
             } else {
-                showToast('⚠️ Low GPS accuracy: ' + Math.round(accuracy) + 'm. Using IP location? Enable GPS. Coords: ' + lat.toFixed(4) + ', ' + lng.toFixed(4), 'warning');
+                showToast('Low GPS accuracy: ' + Math.round(accuracy) + 'm. Using IP location? Enable GPS. Coords: ' + lat.toFixed(4) + ', ' + lng.toFixed(4), 'warning');
             }
             
             try {
@@ -372,7 +372,7 @@ function getCurrentLocation(inputId) {
                             name: data.address
                         };
                     }
-                    showToast('✅ Location detected!', 'success');
+                    showToast('Location detected!', 'success');
                 } else {
                     // Fallback to coordinates
                     if (input) {
@@ -384,7 +384,7 @@ function getCurrentLocation(inputId) {
                             name: coordStr
                         };
                     }
-                    showToast('⚠️ Using coordinates (address lookup failed)', 'warning');
+                    showToast('Using coordinates (address lookup failed)', 'warning');
                 }
             } catch (error) {
                 console.error('❌ Reverse geocode error:', error);
@@ -398,7 +398,7 @@ function getCurrentLocation(inputId) {
                         name: coordStr
                     };
                 }
-                showToast('⚠️ Using coordinates', 'warning');
+                showToast('Using coordinates', 'warning');
             }
             
             // Restore button
@@ -411,16 +411,16 @@ function getCurrentLocation(inputId) {
         function(error) {
             console.error('❌ Geolocation error:', error);
             
-            let message = '❌ Could not get location';
+            let message = 'Could not get location';
             switch (error.code) {
                 case error.PERMISSION_DENIED:
-                    message = '❌ Location permission denied. Please:\n1. Click the lock icon in address bar\n2. Allow location access\n3. Make sure GPS is enabled on your device';
+                    message = 'Location permission denied. Please:\n1. Click the lock icon in address bar\n2. Allow location access\n3. Make sure GPS is enabled on your device';
                     break;
                 case error.POSITION_UNAVAILABLE:
-                    message = '❌ Location unavailable. Please:\n1. Enable GPS on your device\n2. Move to an open area (not indoors)\n3. Make sure location services are ON';
+                    message = 'Location unavailable. Please:\n1. Enable GPS on your device\n2. Move to an open area (not indoors)\n3. Make sure location services are ON';
                     break;
                 case error.TIMEOUT:
-                    message = '⏱️ GPS timeout (30s). Please:\n1. Move to open area with clear sky view\n2. Enable High Accuracy mode in location settings\n3. Try again';
+                    message = 'GPS timeout (30s). Please:\n1. Move to open area with clear sky view\n2. Enable High Accuracy mode in location settings\n3. Try again';
                     break;
             }
             
@@ -500,7 +500,7 @@ async function handleRouteSubmit(e) {
     const optimizationMode = form.querySelector('input[name="optimizationMode"]:checked');
     
     if (!pickup || !dropoff) {
-        showToast('❌ Please enter pickup and dropoff locations', 'error');
+        showToast('Please enter pickup and dropoff locations', 'error');
         return;
     }
     
@@ -535,20 +535,20 @@ async function handleRouteSubmit(e) {
             console.log('✅ Route calculation successful, displaying results...');
             try {
                 displayRouteResults(data);
-                showToast('✅ Route calculated!', 'success');
+                showToast('Route calculated!', 'success');
             } catch (displayError) {
                 console.error('❌ Error displaying results:', displayError);
                 console.error('Stack trace:', displayError.stack);
-                showToast('❌ Error displaying route: ' + displayError.message, 'error');
+                showToast('Error displaying route: ' + displayError.message, 'error');
             }
         } else {
             console.error('❌ Route calculation failed:', data);
-            showToast('❌ ' + (data.error || 'Route calculation failed'), 'error');
+            showToast('' + (data.error || 'Route calculation failed'), 'error');
         }
     } catch (error) {
         console.error('❌ Route error:', error);
         console.error('Stack trace:', error.stack);
-        showToast('❌ Failed to calculate route: ' + error.message, 'error');
+        showToast('Failed to calculate route: ' + error.message, 'error');
     } finally {
         if (submitBtn) {
             submitBtn.innerHTML = originalBtnText;
@@ -568,7 +568,7 @@ function displayRouteResults(data) {
     
     if (!data || !data.route || !data.fuel) {
         console.error('❌ Invalid data structure:', data);
-        showToast('❌ Invalid route data received', 'error');
+        showToast('Invalid route data received', 'error');
         return;
     }
     
@@ -722,7 +722,7 @@ async function handleMultiStopSubmit(e) {
     const fuelType = form.fuelType ? form.fuelType.value : 'diesel';
     
     if (!origin || stops.length === 0) {
-        showToast('❌ Please enter origin and at least one stop', 'error');
+        showToast('Please enter origin and at least one stop', 'error');
         return;
     }
     
@@ -748,13 +748,13 @@ async function handleMultiStopSubmit(e) {
         
         if (data.success) {
             displayMultiStopResults(data);
-            showToast('✅ Multi-stop route optimized!', 'success');
+            showToast('Multi-stop route optimized!', 'success');
         } else {
-            showToast('❌ ' + (data.error || 'Route optimization failed'), 'error');
+            showToast('' + (data.error || 'Route optimization failed'), 'error');
         }
     } catch (error) {
         console.error('❌ Multi-route error:', error);
-        showToast('❌ Failed to optimize route', 'error');
+        showToast('Failed to optimize route', 'error');
     } finally {
         if (submitBtn) {
             submitBtn.innerHTML = originalBtnText;
@@ -902,10 +902,10 @@ function showToast(message, type) {
     toast.className = 'toast toast-' + type;
     
     const icons = {
-        success: '<i class="fas fa-check-circle"></i>',
-        error: '<i class="fas fa-exclamation-circle"></i>',
-        warning: '<i class="fas fa-exclamation-triangle"></i>',
-        info: '<i class="fas fa-info-circle"></i>'
+        success: '<i data-lucide="check-circle"></i>',
+        error: '<i data-lucide="alert-circle"></i>',
+        warning: '<i data-lucide="alert-triangle"></i>',
+        info: '<i data-lucide="info"></i>'
     };
     
     toast.innerHTML = 
@@ -913,6 +913,9 @@ function showToast(message, type) {
         '<span class="toast-message">' + message + '</span>';
     
     document.body.appendChild(toast);
+    if (window.lucide) {
+        lucide.createIcons({ root: toast });
+    }
     
     // Trigger animation
     setTimeout(function() {

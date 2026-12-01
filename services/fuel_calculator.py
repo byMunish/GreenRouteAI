@@ -305,21 +305,21 @@ class FuelCalculator:
         tips = []
         
         if traffic_factor > 1.2:
-            tips.append("🕐 Consider traveling during off-peak hours to avoid traffic")
+            tips.append("Consider traveling during off-peak hours to avoid traffic")
         
         if road_condition == 'poor':
-            tips.append("🛣️ Use main roads when possible for better fuel efficiency")
+            tips.append("Use main roads when possible for better fuel efficiency")
         
         if fuel_type == 'petrol' and vehicle_type in ['car', 'van', 'truck']:
-            tips.append("⛽ Consider switching to CNG for 25% cost savings")
+            tips.append("Consider switching to CNG for 25% cost savings")
         
         if vehicle_type in ['bike', 'scooter']:
-            tips.append("🔧 Regular maintenance can improve mileage by 10-15%")
+            tips.append("Regular maintenance can improve mileage by 10-15%")
         
         if fuel_type != 'electric':
-            tips.append("🌱 Electric vehicles can reduce operating costs by up to 70%")
+            tips.append("Electric vehicles can reduce operating costs by up to 70%")
         
-        tips.append("📦 Optimize route to combine multiple deliveries")
+        tips.append("Optimize route to combine multiple deliveries")
         
         return tips[:4]  # Return top 4 tips
     
