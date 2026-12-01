@@ -11,8 +11,8 @@ class Config:
     """Application configuration"""
     
     # Flask settings
-    SECRET_KEY = os.getenv('SECRET_KEY', 'greenrouteai-secret-key-2024')
-    DEBUG = os.getenv('DEBUG', 'True').lower() == 'true'
+    SECRET_KEY = os.getenv('SECRET_KEY') or os.urandom(24).hex()
+    DEBUG = os.getenv('DEBUG', 'False').lower() == 'true'
     
     # Google Maps API Configuration
     GOOGLE_MAPS_API_KEY = os.getenv('GOOGLE_MAPS_API_KEY', 'YOUR_GOOGLE_MAPS_API_KEY_HERE')

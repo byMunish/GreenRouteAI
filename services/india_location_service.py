@@ -435,7 +435,7 @@ class IndiaLocationService:
         Returns:
             Route dict with traffic info, alternative routes, and detailed segments
         """
-        if not self.ors_api_key or self.ors_api_key == 'your_ors_api_key_here':
+        if not self.ors_api_key or self.ors_api_key.lower() in ('your_ors_api_key_here', 'your_openroute_api_key_here'):
             print("⚠️ ORS API key not configured, falling back to OSRM")
             return self.get_route(start, end)
         
@@ -554,7 +554,10 @@ class IndiaLocationService:
         Returns traffic conditions: 'light', 'moderate', 'heavy'
         """
         # Check cache
-        cache_key = f"{coordinates[0][0]},{coordinates[0][1]}-{coordinates[-1][0]},{coordinates[-1][1]}"
+        cache_key = (
+            f"{coordinates[0][0]},{coordinates[0][1]}-{coordinates[-1][0]},{coordinates[-1][1]}"
+            if coordinates else "empty"
+        )
         if cache_key in self.traffic_cache:
             cached_time, cached_data = self.traffic_cache[cache_key]
             if time.time() - cached_time < self.traffic_cache_ttl:

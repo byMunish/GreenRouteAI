@@ -11,15 +11,3 @@ python-dotenv==1.0.0
 
 # Production WSGI Server
 gunicorn==21.2.0
-
-# Geolocation utilities
-geopy==2.4.1
-
-# Data handling
-numpy==1.26.2
-
-# For graph algorithms
-networkx==3.2.1
-
-# Development server
-gunicorn==21.2.0
